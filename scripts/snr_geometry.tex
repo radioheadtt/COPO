@@ -1,0 +1,133 @@
+\begingroup
+\definecolor{clusterone}{HTML}{2267A0}
+\definecolor{clustertwo}{HTML}{CF792D}
+\definecolor{boundary}{HTML}{24313C}
+\definecolor{axisgray}{HTML}{88939C}
+\definecolor{ink}{HTML}{24313C}
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}[
+  font=\small, text=ink,
+  regionone/.style={fill=clusterone!11,draw=none},
+  regiontwo/.style={fill=clustertwo!12,draw=none},
+  contourone/.style={draw=clusterone,line width=1pt,dash pattern=on 3pt off 2pt},
+  contourtwo/.style={draw=clustertwo,line width=1pt,dash pattern=on 3pt off 2pt},
+  decision/.style={draw=boundary,line width=1.15pt},
+  axes/.style={draw=axisgray!65,line width=.4pt,-{Stealth[length=3pt]}},
+  snrarrow/.style={draw=clusterone,line width=1pt,-{Stealth[length=4pt]}},
+  paneltitle/.style={font=\bfseries\small},
+  pointlabel/.style={font=\scriptsize,inner sep=1pt},
+  panelmath/.style={font=\small,align=center}
+]
+\path[use as bounding box] (0,1.8) rectangle (17,7.65);
+
+
+\node[paneltitle] at (2.67,7.65) {(a) Linear};
+\node[paneltitle] at (8.47,7.65) {(b) Elliptical};
+\node[paneltitle] at (14.27,7.65) {(c) Hyperbolic};
+\node[font=\footnotesize] at (2.67,7.19) {$\mathbf C=I_2,\;\mathsf{SNR}=3/2$};
+\node[font=\footnotesize] at (8.47,7.19) {$\mathbf C=\operatorname{diag}(4,2),\;\mathsf{SNR}=1$};
+\node[font=\footnotesize] at (14.27,7.19) {$\mathbf C=\operatorname{diag}(4,1/4),\;\mathsf{SNR}=1$};
+
+\begin{scope}[shift={(2.36,5.28)},x=.52cm,y=.52cm]
+  \begin{scope}
+    \clip (-4.3,-2.8) rectangle (5.5,2.8);
+    \path[regiontwo] (-4.3,-2.8) rectangle (5.5,2.8);
+    \path[regionone] (-4.3,-2.8) rectangle (1.5,2.8);
+    \draw[axes] (-4.3,0)--(5.45,0);
+    \draw[axes] (0,-2.8)--(0,2.75);
+    \draw[contourone] (0,0) circle[radius=1.5];
+    \draw[contourtwo] (3,0) circle[radius=1.5];
+    \draw[decision] (1.5,-2.8)--(1.5,2.8);
+    \draw[snrarrow] (0,0)--(1.5,0);
+    \fill[clusterone] (0,0) circle[radius=2.3pt];
+    \fill[clustertwo] (3,0) circle[radius=2.3pt];
+    \fill[boundary] (1.5,0) circle[radius=2.1pt];
+    \node[pointlabel,below left] at (0,0) {$0$};
+    \node[pointlabel,below right] at (3,0) {$\mathbf m$};
+    \node[pointlabel,above right] at (1.5,.07) {$\mathbf y^\dagger$};
+    \node[pointlabel,font=\tiny,text=clusterone,below] at (.75,-.12) {$\mathsf{SNR}$};
+    \node[pointlabel,text=clusterone] at (-2.6,2.13) {Cluster 1};
+    \node[pointlabel,text=clustertwo] at (3.5,2.13) {Cluster 2};
+  \end{scope}
+  \draw[axisgray!35,line width=.35pt] (-4.3,-2.8) rectangle (5.5,2.8);
+  \node[pointlabel,above left] at (5.47,.03) {$y_1$};
+  \node[pointlabel,right] at (.1,2.52) {$y_2$};
+\end{scope}
+
+\begin{scope}[shift={(8.16,5.28)},x=.52cm,y=.52cm]
+  \begin{scope}
+    \clip (-4.3,-2.8) rectangle (5.5,2.8);
+    \path[regiontwo] (-4.3,-2.8) rectangle (5.5,2.8);
+    \path[regionone] (-1,0) ellipse[x radius=2,y radius={sqrt(6)}];
+    \draw[axes] (-4.3,0)--(5.45,0);
+    \draw[axes] (0,-2.8)--(0,2.75);
+    \draw[contourone] (0,0) circle[radius=1];
+    \draw[contourtwo] (3,0) ellipse[x radius=2,y radius={sqrt(2)}];
+    \draw[decision] (-1,0) ellipse[x radius=2,y radius={sqrt(6)}];
+    \draw[snrarrow] (0,0)--(1,0);
+    \fill[clusterone] (0,0) circle[radius=2.3pt];
+    \fill[clustertwo] (3,0) circle[radius=2.3pt];
+    \fill[boundary] (1,0) circle[radius=2.1pt];
+    \node[pointlabel,below left] at (0,0) {$0$};
+    \node[pointlabel,below right] at (3,0) {$\mathbf m$};
+    \node[pointlabel,above right] at (1,.07) {$\mathbf y^\dagger$};
+    \node[pointlabel,font=\tiny,text=clusterone,below] at (.5,-.12) {$\mathsf{SNR}$};
+    \node[pointlabel,text=clusterone] at (-1.3,1.63) {Cluster 1};
+    \node[pointlabel,text=clustertwo] at (3.5,2.13) {Cluster 2};
+  \end{scope}
+  \draw[axisgray!35,line width=.35pt] (-4.3,-2.8) rectangle (5.5,2.8);
+  \node[pointlabel,above left] at (5.47,.03) {$y_1$};
+  \node[pointlabel,right] at (.1,2.52) {$y_2$};
+\end{scope}
+
+\begin{scope}[shift={(13.96,5.28)},x=.52cm,y=.52cm]
+  \begin{scope}
+    \clip (-4.3,-2.8) rectangle (5.5,2.8);
+    \path[regiontwo] (-4.3,-2.8) rectangle (5.5,2.8);
+    \path[regionone]
+      plot[domain=-2.8:2.8,samples=101,variable=\snrt]
+        ({-1+2*sqrt(1+\snrt*\snrt)},\snrt)
+      -- plot[domain=2.8:-2.8,samples=101,variable=\snrt]
+        ({-1-2*sqrt(1+\snrt*\snrt)},\snrt) -- cycle;
+    \draw[axes] (-4.3,0)--(5.45,0);
+    \draw[axes] (0,-2.8)--(0,2.75);
+    \draw[contourone] (0,0) circle[radius=1];
+    \draw[contourtwo] (3,0) ellipse[x radius=2,y radius=.5];
+    \draw[decision] plot[domain=-2.8:2.8,samples=101,variable=\snrt]
+      ({-1+2*sqrt(1+\snrt*\snrt)},\snrt);
+    \draw[decision] plot[domain=-2.8:2.8,samples=101,variable=\snrt]
+      ({-1-2*sqrt(1+\snrt*\snrt)},\snrt);
+    \draw[snrarrow] (0,0)--(1,0);
+    \fill[clusterone] (0,0) circle[radius=2.3pt];
+    \fill[clustertwo] (3,0) circle[radius=2.3pt];
+    \fill[boundary] (1,0) circle[radius=2.1pt];
+    \node[pointlabel,below left] at (0,0) {$0$};
+    \node[pointlabel,below right] at (3,0) {$\mathbf m$};
+    \node[pointlabel,above right] at (1,.07) {$\mathbf y^\dagger$};
+    \node[pointlabel,font=\tiny,text=clusterone,below] at (.5,-.12) {$\mathsf{SNR}$};
+    \node[pointlabel,text=clusterone] at (-1.3,2.13) {Cluster 1};
+    \node[pointlabel,text=clustertwo] at (4.05,1.4) {Cluster 2};
+  \end{scope}
+  \draw[axisgray!35,line width=.35pt] (-4.3,-2.8) rectangle (5.5,2.8);
+  \node[pointlabel,above left] at (5.47,.03) {$y_1$};
+  \node[pointlabel,right] at (.1,2.52) {$y_2$};
+\end{scope}
+
+\node[panelmath] at (2.67,3.36) {$\mathcal B:\ y_1=\dfrac32$};
+\node[panelmath] at (8.47,3.36) {$\mathcal B:\ \dfrac{(y_1+1)^2}{4}+\dfrac{y_2^2}{6}=1$};
+\node[panelmath] at (14.27,3.36) {$\mathcal B:\ \dfrac{(y_1+1)^2}{4}-y_2^2=1$};
+
+\draw[decision] (3.0,2.7)--(3.7,2.7);
+\node[anchor=west,font=\footnotesize] at (3.85,2.7) {Boundary $\mathcal B$};
+\draw[contourone] (8.0,2.7)--(8.7,2.7);
+\draw[contourtwo] (8.9,2.7)--(9.6,2.7);
+\node[anchor=west,font=\footnotesize] at (9.75,2.7) {Contours at $\mathsf{SNR}^2$};
+
+\node[font=\small] at (8.5,2.05) {$
+  \mathcal B=\{\mathbf y:\|\mathbf y\|_2^2=(\mathbf y-\mathbf m)^\top\mathbf C^{-1}(\mathbf y-\mathbf m)\}
+  $, \qquad $
+  \mathsf{SNR}=\min_{\mathbf y\in\mathcal B}\|\mathbf y\|_2=\|\mathbf y^\dagger\|_2
+  $};
+\end{tikzpicture}
+}
+\endgroup
